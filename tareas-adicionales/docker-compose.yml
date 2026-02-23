@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    container_name: react-nginx
+    ports:
+      - "8080:80"
