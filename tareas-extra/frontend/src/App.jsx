@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./style.css"
 
 const API = "http://localhost:5000/api/items";
 
@@ -27,44 +28,25 @@ function App() {
   };
 
   return (
-    <div
-      style={{
-        maxWidth: "500px",
-        margin: "60px auto",
-        fontFamily: "sans-serif",
-      }}
-    >
+    <div className="contenedor-principal">
       <h1>🐳 Fullstack con Docker</h1>
       <input
+        className="input"
         value={text}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && add()}
         placeholder="Escribe algo..."
-        style={{ padding: "8px", fontSize: "1rem", width: "65%" }}
       />
-      <button
+      <button className="boton"
         onClick={add}
-        style={{
-          padding: "8px 16px",
-          background: "#4299e1",
-          color: "white",
-          border: "none",
-          cursor: "pointer",
-          marginLeft: "8px",
-        }}
       >
         Añadir
       </button>
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      <ul className="lista-items">
         {items.map((it, i) => (
-          <li
+          <li 
+            className="items"
             key={i}
-            style={{
-              margin: "8px 0",
-              padding: "10px",
-              background: "#eee",
-              borderRadius: "6px",
-            }}
           >
             {it.nombre}
           </li>
