@@ -2,7 +2,14 @@ const express = require("express");
 const app = express();
 
 app.get("/", (req, res) => {
-  res.send("¡Hola desde la ruta principal!");
+  res.send(`
+    <h1>¡Hola desde la ruta principal!</h1>
+    <ul>
+      <li><a href="/saludo">Ir a /saludo</a></li>
+      <li><a href="/info">Ir a /info</a></li>
+      <li><a href="/adios">Ir a /adios</a></li>
+    </ul>
+  `);
 });
 
 app.get("/saludo", (req, res) => {
