@@ -16,7 +16,7 @@ A continuación, se detalla la configuración de las aplicaciones desplegadas, q
 ### Archivos de la aplicación:
 
 **`index.js`**
-Este archivo contiene la lógica de nuestra aplicación Express. Hemos programado 4 rutas principales (`/`, `/saludo`, `/info`, y `/adios`), cada una con una resupuesta en formato texto.
+Este archivo contiene la lógica de nuestra aplicación Express. Hemos programado 4 rutas principales (`/`, `/saludo`, `/info`, y `/adios`), cada una con una respuesta en formato texto.
 
 ```javascript
 const express = require("express");

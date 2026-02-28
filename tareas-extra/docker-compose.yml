@@ -1,6 +1,7 @@
 version: "3.8"
 
 services:
+# Servicio de base de datos MySQL
   mysql:
     image: mysql:8.0
     environment:
@@ -14,25 +15,25 @@ services:
       - app-network
     ports:
       - "3306:3306"
-
+  # Servicio backend
   backend:
-    build: ./backend
+    build: ./backend # Indica a Docker Compose que utilice el Dockerfile ubicado en la ruta especificada
     ports:
       - "5000:5000"
-    depends_on:
+    depends_on: # Garantiza que el servicio backend se inicie únicamente después de la inicialización de MySQL
       - mysql
     networks:
       - app-network
-
+  # Servicio frontend
   frontend:
     build: ./frontend
     ports:
-      - "3000:80"
+      - "3000:80" # Expone el servicio en el puerto 3000 del host, redirigiendo al puerto 80 del contenedor
     depends_on:
       - backend
     networks:
       - app-network
-
+## Configuración de red para permitir la comunicación entre los servicios mediante nombres de dominio internos
 networks:
   app-network:
 

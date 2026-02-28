@@ -2,31 +2,31 @@ version: "3.8"
 
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.0 # Descarga la imagen oficial del Gestor MySQL
     container_name: db-mysql
-    restart: always
+    restart: always # Se autoarranca si el ordenador se reinicia
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: mi_base_datos
       MYSQL_USER: usuario
-      MYSQL_PASSWORD: password
+      MYSQL_PASSWORD: password # Hemos prescrito credenciales globales y un usuario
     ports:
       - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
+    volumes: # Evita que los datos "mueran" si el contenedor se apaga
+      - mysql_data:/var/lib/mysql 
 
-  phpmyadmin:
+  phpmyadmin: # Añadimos un gestor visual de base de datos
     image: phpmyadmin:latest
     container_name: phpmyadmin
     restart: always
     environment:
-      PMA_HOST: mysql
+      PMA_HOST: mysql # phpMyAdmin se conecta al servicio de MySQL gracias a Docker Compose
       PMA_USER: usuario
       PMA_PASSWORD: password
     ports:
       - "8081:80"
     depends_on:
-      - mysql
+      - mysql # Garantiza que PHPMyAdmin no nazca antes que la BDD
 
 volumes:
-  mysql_data:
+  mysql_data: # Define la persistencia del sistema operativo anfitrión
